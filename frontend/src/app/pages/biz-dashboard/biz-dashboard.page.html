@@ -1,0 +1,120 @@
+<ion-content [fullscreen]="true">
+
+  @if (loading) {
+    <div class="center-state">
+      <ion-spinner name="crescent" color="primary" />
+    </div>
+  }
+
+  @if (!loading && error) {
+    <div class="center-state">
+      <ion-text color="medium"><p>Could not load your business.</p></ion-text>
+      <ion-button fill="clear" (click)="load()">Retry</ion-button>
+    </div>
+  }
+
+  @if (!loading && !error && business) {
+    <div class="page-container">
+
+      <!-- Header -->
+      <div class="dash-header">
+        <div>
+          <p class="dash-sub">{{ lang.t('biz.dashboard') }}</p>
+          <h1 class="dash-title">{{ business.name }}</h1>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" (click)="lang.toggle()">
+            <ion-icon name="language-outline" />
+          </button>
+          <button class="icon-btn" (click)="logout()">
+            <ion-icon name="log-out-outline" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Status card -->
+      <div class="status-card">
+        <div class="status-info">
+          <ion-icon name="storefront-outline" class="status-icon" />
+          <div>
+            <p class="status-label">{{ lang.t('biz.storeStatus') }}</p>
+            <p class="status-value" [class.open]="business.isOpen" [class.closed]="!business.isOpen">
+              {{ business.isOpen ? lang.t('biz.storeOpen') : lang.t('biz.storeClosed') }}
+            </p>
+          </div>
+        </div>
+        <ion-toggle
+          [checked]="business.isOpen"
+          (ionChange)="toggleOpen($event)"
+          [disabled]="toggling"
+          color="success"
+        />
+      </div>
+
+      <!-- Business info -->
+      <div class="info-card">
+        <div class="info-row"><span class="info-key">Category</span><span class="info-val">{{ business.category }}</span></div>
+        <div class="info-row"><span class="info-key">City</span><span class="info-val">{{ business.city }}</span></div>
+        @if (business.address) {
+          <div class="info-row"><span class="info-key">Address</span><span class="info-val">{{ business.address }}</span></div>
+        }
+        <div class="info-row">
+          <span class="info-key">Approval</span>
+          <span class="info-val" [class.approved]="business.isApproved" [class.pending-approval]="!business.isApproved">
+            {{ business.isApproved ? 'Approved' : 'Pending review' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="nav-section">
+        <button class="nav-item" (click)="goToMenu()">
+          <ion-icon name="restaurant-outline" class="nav-icon" />
+          <div class="nav-text">
+            <span class="nav-title">{{ lang.t('biz.menu') }}</span>
+            <span class="nav-sub">{{ lang.t('biz.menuSub') }}</span>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="nav-arrow" />
+        </button>
+
+        <button class="nav-item" (click)="goToOrders()">
+          <ion-icon name="list-outline" class="nav-icon" />
+          <div class="nav-text">
+            <span class="nav-title">{{ lang.t('biz.orders') }}</span>
+            <span class="nav-sub">{{ lang.t('biz.ordersSub') }}</span>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="nav-arrow" />
+        </button>
+
+        <button class="nav-item" (click)="goToPayments()">
+          <ion-icon name="card-outline" class="nav-icon" />
+          <div class="nav-text">
+            <span class="nav-title">{{ lang.t('biz.payments') }}</span>
+            <span class="nav-sub">{{ lang.t('biz.paymentsSub') }}</span>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="nav-arrow" />
+        </button>
+
+        <button class="nav-item" (click)="goToReviews()">
+          <ion-icon name="star-outline" class="nav-icon" />
+          <div class="nav-text">
+            <span class="nav-title">{{ lang.t('biz.reviews') }}</span>
+            <span class="nav-sub">{{ lang.t('biz.reviewsSub') }}</span>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="nav-arrow" />
+        </button>
+
+        <button class="nav-item" (click)="goToStats()">
+          <ion-icon name="bar-chart-outline" class="nav-icon" />
+          <div class="nav-text">
+            <span class="nav-title">{{ lang.t('biz.stats') }}</span>
+            <span class="nav-sub">{{ lang.t('biz.statsSub') }}</span>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="nav-arrow" />
+        </button>
+      </div>
+
+    </div>
+  }
+
+</ion-content>

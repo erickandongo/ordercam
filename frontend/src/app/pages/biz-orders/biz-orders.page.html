@@ -1,0 +1,56 @@
+<ion-content [fullscreen]="true">
+
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+
+  <div class="page-container">
+
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()">
+        <ion-icon name="arrow-back-outline" />
+      </button>
+      <h1 class="page-title">Incoming Orders</h1>
+    </div>
+
+    @if (loading) {
+      <div class="center-state"><ion-spinner name="crescent" color="primary" /></div>
+    }
+
+    @if (!loading && error) {
+      <div class="center-state">
+        <ion-text color="medium"><p>Could not load orders.</p></ion-text>
+        <ion-button fill="clear" (click)="load()">Retry</ion-button>
+      </div>
+    }
+
+    @if (!loading && !error && orders.length === 0) {
+      <div class="center-state">
+        <ion-text color="medium"><p>No orders yet. Pull to refresh.</p></ion-text>
+      </div>
+    }
+
+    @if (!loading && !error && orders.length > 0) {
+      <div class="orders-list">
+        @for (order of orders; track order._id) {
+          <div class="order-card" (click)="goToOrder(order._id)">
+            <div class="order-top">
+              <span class="status-pill" [style.background]="statusColor(order.status) + '22'" [style.color]="statusColor(order.status)">
+                {{ order.status }}
+              </span>
+              <span class="order-time">{{ timeAgo(order.createdAt) }}</span>
+            </div>
+            <p class="customer-name">{{ customerName(order) }}</p>
+            <p class="item-summary">{{ itemSummary(order) }}</p>
+            <div class="order-bottom">
+              <span class="order-total">{{ order.totalAmount.toLocaleString() }} XAF</span>
+              <span class="order-addr">{{ order.deliveryAddress }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+
+</ion-content>

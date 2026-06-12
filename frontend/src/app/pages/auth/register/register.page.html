@@ -1,0 +1,111 @@
+<ion-content [fullscreen]="true">
+  <div class="page-container">
+
+    <!-- Back -->
+    <div class="page-top">
+      <a routerLink="/login" class="back-btn">
+        <ion-icon name="arrow-back-outline" />
+      </a>
+    </div>
+
+    <!-- Header -->
+    <div class="auth-header">
+      <h2 class="auth-title">Create account</h2>
+      <p class="auth-subtitle">Join OrderCam today</p>
+    </div>
+
+    <!-- Role selector -->
+    <div class="role-selector">
+      <div class="role-card" [class.selected]="selectedRole === 'customer'" (click)="selectedRole = 'customer'">
+        <ion-icon name="person-outline" class="role-icon" />
+        <span class="role-label">Customer</span>
+        <span class="role-desc">Order food</span>
+      </div>
+      <div class="role-card" [class.selected]="selectedRole === 'business'" (click)="selectedRole = 'business'">
+        <ion-icon name="storefront-outline" class="role-icon" />
+        <span class="role-label">Business Owner</span>
+        <span class="role-desc">Sell & manage</span>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="form" (ngSubmit)="signUp()" class="auth-form">
+
+      <div class="row-two">
+        <div class="field-group">
+          <label class="field-label">First name</label>
+          <ion-item lines="none" class="field-item">
+            <ion-input type="text" formControlName="firstName" placeholder="Ericka" autocomplete="given-name" />
+          </ion-item>
+          @if (form.controls.firstName.touched && form.controls.firstName.invalid) {
+            <ion-text color="danger"><small>Required</small></ion-text>
+          }
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Last name</label>
+          <ion-item lines="none" class="field-item">
+            <ion-input type="text" formControlName="lastName" placeholder="Danielle" autocomplete="family-name" />
+          </ion-item>
+          @if (form.controls.lastName.touched && form.controls.lastName.invalid) {
+            <ion-text color="danger"><small>Required</small></ion-text>
+          }
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Email</label>
+        <ion-item lines="none" class="field-item">
+          <ion-input type="email" formControlName="email" placeholder="your@email.com" autocomplete="email" />
+        </ion-item>
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <ion-text color="danger"><small>Enter a valid email address</small></ion-text>
+        }
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Password</label>
+        <ion-item lines="none" class="field-item">
+          <ion-input
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Min. 6 characters"
+            autocomplete="new-password"
+          />
+          <ion-button fill="clear" slot="end" (click)="showPassword = !showPassword" class="eye-btn">
+            <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" />
+          </ion-button>
+        </ion-item>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <ion-text color="danger"><small>Password must be at least 6 characters</small></ion-text>
+        }
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Phone number <span class="optional">(optional)</span></label>
+        <ion-item lines="none" class="field-item">
+          <ion-input type="tel" formControlName="phone" placeholder="+237 6XX XXX XXX" autocomplete="tel" />
+        </ion-item>
+        @if (form.controls.phone.touched && form.controls.phone.errors?.['pattern']) {
+          <ion-text color="danger"><small>Enter a valid phone number</small></ion-text>
+        }
+      </div>
+
+      <ion-button expand="block" type="submit" class="primary-btn" [disabled]="loading">
+        @if (loading) {
+          <ion-spinner name="crescent" />
+        } @else {
+          Create Account
+        }
+      </ion-button>
+
+    </form>
+
+    <!-- Footer -->
+    <p class="auth-footer">
+      Already have an account?
+      <a routerLink="/login" class="auth-link">Sign in</a>
+    </p>
+
+  </div>
+</ion-content>

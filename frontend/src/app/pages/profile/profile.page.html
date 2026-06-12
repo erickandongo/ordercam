@@ -1,0 +1,86 @@
+<ion-content [fullscreen]="true">
+  <div class="page-container">
+
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()"><ion-icon name="arrow-back-outline" /></button>
+      <h1 class="page-title">My Profile</h1>
+      <button class="icon-btn" (click)="logout()"><ion-icon name="log-out-outline" /></button>
+    </div>
+
+    @if (user) {
+      <!-- Avatar -->
+      <div class="avatar-section">
+        <div class="avatar">{{ user.firstName[0] }}{{ user.lastName[0] }}</div>
+        <p class="avatar-name">{{ user.firstName }} {{ user.lastName }}</p>
+        <p class="avatar-email">{{ user.email }}</p>
+      </div>
+
+      <!-- Info / Edit -->
+      @if (!editing) {
+        <div class="info-card">
+          <div class="info-row"><span class="info-key">First name</span><span class="info-val">{{ user.firstName }}</span></div>
+          <div class="info-row"><span class="info-key">Last name</span><span class="info-val">{{ user.lastName }}</span></div>
+          <div class="info-row"><span class="info-key">Phone</span><span class="info-val">{{ user.phoneNumber || '—' }}</span></div>
+        </div>
+        <ion-button expand="block" fill="outline" class="edit-btn" (click)="editing = true">
+          <ion-icon name="create-outline" slot="start" /> Edit Profile
+        </ion-button>
+      }
+
+      @if (editing) {
+        <form [formGroup]="form" (ngSubmit)="saveProfile()" class="edit-form">
+          <div class="field-group">
+            <label class="field-label">First name</label>
+            <ion-item lines="none" class="field-item">
+              <ion-input formControlName="firstName" />
+            </ion-item>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Last name</label>
+            <ion-item lines="none" class="field-item">
+              <ion-input formControlName="lastName" />
+            </ion-item>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Phone</label>
+            <ion-item lines="none" class="field-item">
+              <ion-input formControlName="phoneNumber" type="tel" placeholder="+237 6XX XXX XXX" />
+            </ion-item>
+          </div>
+          <div class="form-actions">
+            <ion-button fill="outline" (click)="editing = false">Cancel</ion-button>
+            <ion-button type="submit" [disabled]="saving">
+              @if (saving) { <ion-spinner name="crescent" /> } @else { Save }
+            </ion-button>
+          </div>
+        </form>
+      }
+
+      <!-- Order history -->
+      <h2 class="section-title">Recent orders</h2>
+      @if (loadingOrders) {
+        <div class="center"><ion-spinner name="crescent" color="primary" /></div>
+      }
+      @if (!loadingOrders && orders.length === 0) {
+        <p class="empty-text">No orders yet.</p>
+      }
+      @if (!loadingOrders && orders.length > 0) {
+        <div class="orders-list">
+          @for (order of orders; track order._id) {
+            <div class="order-row">
+              <div>
+                <p class="order-biz">{{ $any(order.business)?.name ?? 'Restaurant' }}</p>
+                <p class="order-items">{{ order.items[0]?.name }} @if (order.items.length > 1) { +{{ order.items.length - 1 }} more }</p>
+              </div>
+              <div class="order-right">
+                <span class="order-status" [style.color]="orderStatusColor(order.status)">{{ order.status }}</span>
+                <span class="order-amount">{{ order.totalAmount.toLocaleString() }} XAF</span>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+
+  </div>
+</ion-content>

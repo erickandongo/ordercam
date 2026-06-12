@@ -1,0 +1,65 @@
+<ion-content [fullscreen]="true">
+
+  @if (loading) {
+    <div class="center-state">
+      <ion-spinner name="crescent" color="primary" />
+    </div>
+  }
+
+  @if (!loading && error) {
+    <div class="center-state">
+      <ion-text color="medium"><p>Could not load meal.</p></ion-text>
+      <ion-button fill="clear" (click)="goBack()">Go back</ion-button>
+    </div>
+  }
+
+  @if (!loading && !error && meal) {
+    <!-- Meal image / placeholder -->
+    <div class="meal-hero">
+      <button class="back-btn" (click)="goBack()">
+        <ion-icon name="arrow-back-outline" />
+      </button>
+      <span class="hero-letter">{{ meal.name[0] }}</span>
+    </div>
+
+    <!-- Details -->
+    <div class="meal-body">
+      @if (businessName) {
+        <p class="biz-label">{{ businessName }}</p>
+      }
+      <h1 class="meal-name">{{ meal.name }}</h1>
+      <p class="meal-price">{{ meal.price.toLocaleString() }} {{ meal.currency }}</p>
+
+      @if (meal.description) {
+        <p class="meal-desc">{{ meal.description }}</p>
+      }
+
+      <!-- Quantity selector -->
+      <div class="qty-row">
+        <span class="qty-label">Quantity</span>
+        <div class="qty-controls">
+          <button class="qty-btn" (click)="adjustQty(-1)">
+            <ion-icon name="remove-outline" />
+          </button>
+          <span class="qty-value">{{ quantity }}</span>
+          <button class="qty-btn" (click)="adjustQty(1)">
+            <ion-icon name="add-outline" />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add to cart -->
+    <div class="bottom-bar">
+      <div class="total-info">
+        <span class="total-label">Total</span>
+        <span class="total-value">{{ total.toLocaleString() }} {{ meal.currency }}</span>
+      </div>
+      <ion-button class="cart-btn" (click)="addToCart()">
+        <ion-icon name="cart-outline" slot="start" />
+        Add to Cart
+      </ion-button>
+    </div>
+  }
+
+</ion-content>

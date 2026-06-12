@@ -1,0 +1,49 @@
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+
+  <div class="page-container">
+
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()"><ion-icon name="arrow-back-outline" /></button>
+      <h1 class="page-title">Manage Restaurants</h1>
+    </div>
+
+    @if (loading) {
+      <div class="center"><ion-spinner name="crescent" color="primary" /></div>
+    }
+
+    @if (!loading && businesses.length === 0) {
+      <p class="empty-text">No restaurants found.</p>
+    }
+
+    @if (!loading) {
+      <div class="biz-list">
+        @for (b of businesses; track b._id) {
+          <div class="biz-card">
+            <div class="biz-info">
+              <p class="biz-name">{{ b.name }}</p>
+              <p class="biz-meta">{{ b.category }} · {{ b.city }}</p>
+              <p class="biz-owner">Owner: {{ ownerName(b) }}</p>
+            </div>
+            <div class="biz-status">
+              @if (b.isApproved) {
+                <span class="badge approved">Approved</span>
+                <button class="action-btn reject" (click)="approve(b, false)">
+                  <ion-icon name="close-outline" />
+                </button>
+              } @else {
+                <span class="badge pending">Pending</span>
+                <button class="action-btn approve" (click)="approve(b, true)">
+                  <ion-icon name="checkmark-outline" />
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+</ion-content>

@@ -1,0 +1,80 @@
+<ion-content [fullscreen]="true">
+  <div class="page-container">
+
+    <div class="setup-header">
+      <h1 class="setup-title">Set up your business</h1>
+      <p class="setup-sub">Tell us about your restaurant so customers can find you.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="create()" class="setup-form">
+
+      <div class="field-group">
+        <label class="field-label">Business name *</label>
+        <ion-item lines="none" class="field-item">
+          <ion-input formControlName="name" placeholder="e.g. Chez Mama Ndolé" />
+        </ion-item>
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <ion-text color="danger"><small>Business name is required</small></ion-text>
+        }
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Category *</label>
+        <ion-item lines="none" class="field-item">
+          <ion-select formControlName="category" placeholder="Select a category" interface="action-sheet">
+            @for (cat of categories; track cat) {
+              <ion-select-option [value]="cat">{{ cat }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+        @if (form.controls.category.touched && form.controls.category.invalid) {
+          <ion-text color="danger"><small>Please select a category</small></ion-text>
+        }
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">City *</label>
+        <ion-item lines="none" class="field-item">
+          <ion-input formControlName="city" placeholder="e.g. Douala" />
+        </ion-item>
+        @if (form.controls.city.touched && form.controls.city.invalid) {
+          <ion-text color="danger"><small>City is required</small></ion-text>
+        }
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Address <span class="optional">(optional)</span></label>
+        <ion-item lines="none" class="field-item">
+          <ion-input formControlName="address" placeholder="e.g. Akwa, Rue de la Joie" />
+        </ion-item>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Phone <span class="optional">(optional)</span></label>
+        <ion-item lines="none" class="field-item">
+          <ion-input formControlName="phone" type="tel" placeholder="+237 6XX XXX XXX" />
+        </ion-item>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Description <span class="optional">(optional)</span></label>
+        <ion-item lines="none" class="field-item">
+          <ion-input formControlName="description" placeholder="A short description of your restaurant" />
+        </ion-item>
+      </div>
+
+      <div class="info-note">
+        Your business will be reviewed by an admin before appearing to customers.
+      </div>
+
+      <ion-button expand="block" type="submit" class="submit-btn" [disabled]="loading || form.invalid">
+        @if (loading) {
+          <ion-spinner name="crescent" />
+        } @else {
+          Create Business Profile
+        }
+      </ion-button>
+
+    </form>
+  </div>
+</ion-content>

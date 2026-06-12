@@ -1,0 +1,64 @@
+<ion-content [fullscreen]="true">
+  <div class="page-container">
+
+    <div class="dash-header">
+      <div>
+        <p class="dash-sub">Admin Panel</p>
+        <h1 class="dash-title">OrderCam Admin</h1>
+      </div>
+      <button class="icon-btn" (click)="logout()">
+        <ion-icon name="log-out-outline" />
+      </button>
+    </div>
+
+    @if (loading) {
+      <div class="center"><ion-spinner name="crescent" color="primary" /></div>
+    }
+
+    @if (!loading && analytics) {
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num">{{ analytics.totalUsers ?? 0 }}</span>
+          <span class="stat-label">Users</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">{{ analytics.totalBusinesses ?? 0 }}</span>
+          <span class="stat-label">Restaurants</span>
+        </div>
+        <div class="stat-card pending">
+          <span class="stat-num">{{ analytics.pendingBusinesses ?? 0 }}</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">{{ analytics.totalOrders ?? 0 }}</span>
+          <span class="stat-label">Orders</span>
+        </div>
+        <div class="stat-card revenue">
+          <span class="stat-num small">{{ (analytics.totalRevenue ?? 0).toLocaleString() }}</span>
+          <span class="stat-label">XAF Revenue</span>
+        </div>
+      </div>
+    }
+
+    <div class="nav-section">
+      <button class="nav-item" (click)="goToUsers()">
+        <ion-icon name="people-outline" class="nav-icon" />
+        <div class="nav-text">
+          <span class="nav-title">Manage Users</span>
+          <span class="nav-sub">Block, delete or view users</span>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="nav-arrow" />
+      </button>
+
+      <button class="nav-item" (click)="goToBusinesses()">
+        <ion-icon name="storefront-outline" class="nav-icon" />
+        <div class="nav-text">
+          <span class="nav-title">Manage Restaurants</span>
+          <span class="nav-sub">Approve or reject businesses</span>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="nav-arrow" />
+      </button>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,96 @@
+<ion-content [fullscreen]="true">
+
+  @if (loading) {
+    <div class="center-state">
+      <ion-spinner name="crescent" color="primary" />
+    </div>
+  }
+
+  @if (!loading && error) {
+    <div class="center-state">
+      <ion-text color="medium"><p>Could not load order.</p></ion-text>
+      <ion-button fill="clear" (click)="goHome()">Go to home</ion-button>
+    </div>
+  }
+
+  @if (!loading && !error && order) {
+    <div class="page-container">
+
+      <!-- Status header -->
+      <div class="status-header" [class.cancelled]="isCancelled">
+        <ion-icon
+          [name]="isCancelled ? 'close-circle-outline' : 'checkmark-circle-outline'"
+          class="status-icon"
+        />
+        <h1 class="status-title">
+          {{ isCancelled ? 'Order Cancelled' : 'Order Placed!' }}
+        </h1>
+        <p class="status-sub">
+          {{ isCancelled ? 'This order was cancelled.' : 'Your order is being processed by ' + businessName }}
+        </p>
+      </div>
+
+      <!-- Progress steps -->
+      @if (!isCancelled) {
+        <div class="steps-container">
+          @for (step of steps; track step.key; let i = $index; let last = $last) {
+            <div class="step-row">
+              <div class="step-indicator">
+                <div class="step-dot" [class]="stepState(i)">
+                  @if (stepState(i) === 'done') { ✓ }
+                  @if (stepState(i) !== 'done') { {{ i + 1 }} }
+                </div>
+                @if (!last) {
+                  <div class="step-line" [class.done]="stepState(i) === 'done'"></div>
+                }
+              </div>
+              <span class="step-label" [class.active]="stepState(i) === 'active'">
+                {{ step.label }}
+              </span>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Order summary -->
+      <div class="summary-card">
+        <h3 class="summary-title">Order summary</h3>
+        @for (item of order.items; track item.meal) {
+          <div class="summary-item">
+            <span class="summary-name">{{ item.name }} × {{ item.quantity }}</span>
+            <span class="summary-price">{{ (item.unitPrice * item.quantity).toLocaleString() }} XAF</span>
+          </div>
+        }
+        <div class="summary-divider"></div>
+        <div class="summary-item total">
+          <span>Total</span>
+          <span>{{ order.totalAmount.toLocaleString() }} XAF</span>
+        </div>
+        @if (order.deliveryAddress) {
+          <p class="delivery-addr">Delivery to: {{ order.deliveryAddress }}</p>
+        }
+      </div>
+
+      @if (!order.paidAt && !isCancelled) {
+        <ion-button expand="block" class="pay-btn" (click)="goToPayment()">
+          <ion-icon name="card-outline" slot="start" />
+          Pay {{ order.totalAmount.toLocaleString() }} XAF
+        </ion-button>
+      }
+
+      @if (order.status === 'delivered') {
+        <ion-button expand="block" fill="outline" class="review-btn" (click)="goToReview()">
+          <ion-icon name="star-outline" slot="start" />
+          Leave a Review
+        </ion-button>
+      }
+
+      <ion-button expand="block" fill="outline" class="home-btn" (click)="goHome()">
+        <ion-icon name="home-outline" slot="start" />
+        Back to Home
+      </ion-button>
+
+    </div>
+  }
+
+</ion-content>

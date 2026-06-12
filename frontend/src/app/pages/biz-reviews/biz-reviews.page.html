@@ -1,0 +1,56 @@
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+
+  <div class="page-container">
+
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()"><ion-icon name="arrow-back-outline" /></button>
+      <h1 class="page-title">Customer Reviews</h1>
+    </div>
+
+    @if (loading) {
+      <div class="center"><ion-spinner name="crescent" color="primary" /></div>
+    }
+
+    @if (!loading && reviews.length > 0) {
+      <div class="avg-card">
+        <span class="avg-num">{{ averageRating().toFixed(1) }}</span>
+        <span class="avg-star">★</span>
+        <span class="avg-count">based on {{ reviews.length }} review{{ reviews.length > 1 ? 's' : '' }}</span>
+      </div>
+    }
+
+    @if (!loading && reviews.length === 0) {
+      <p class="empty-text">No reviews yet.</p>
+    }
+
+    @if (!loading && reviews.length > 0) {
+      <div class="reviews-list">
+        @for (r of reviews; track r._id) {
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar">{{ customerName(r)[0] }}</div>
+              <div class="review-meta">
+                <p class="review-author">{{ customerName(r) }}</p>
+                <div class="star-row">
+                  @for (s of [1,2,3,4,5]; track s) {
+                    <span class="star" [class.filled]="s <= r.rating">★</span>
+                  }
+                </div>
+              </div>
+              <button class="del-btn" (click)="confirmDelete(r)">
+                <ion-icon name="trash-outline" />
+              </button>
+            </div>
+            @if (r.comment) {
+              <p class="review-comment">{{ r.comment }}</p>
+            }
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+</ion-content>

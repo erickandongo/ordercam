@@ -1,0 +1,73 @@
+<ion-content [fullscreen]="true">
+  <div class="page-container">
+
+    <!-- Header -->
+    <div class="auth-header">
+      <span class="brand-name">OrderCam</span>
+      <h2 class="auth-title">Welcome back</h2>
+      <p class="auth-subtitle">Sign in to continue</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="form" (ngSubmit)="signIn()" class="auth-form">
+
+      <div class="field-group">
+        <label class="field-label">Email</label>
+        <ion-item lines="none" class="field-item">
+          <ion-input
+            type="email"
+            formControlName="email"
+            placeholder="your@email.com"
+            autocomplete="email"
+          />
+        </ion-item>
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <ion-text color="danger"><small>Enter a valid email address</small></ion-text>
+        }
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Password</label>
+        <ion-item lines="none" class="field-item">
+          <ion-input
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="••••••••"
+            autocomplete="current-password"
+          />
+          <ion-button fill="clear" slot="end" (click)="showPassword = !showPassword" class="eye-btn">
+            <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" />
+          </ion-button>
+        </ion-item>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <ion-text color="danger"><small>Password must be at least 6 characters</small></ion-text>
+        }
+      </div>
+
+      <ion-button expand="block" type="submit" class="primary-btn" [disabled]="loading">
+        @if (loading) {
+          <ion-spinner name="crescent" />
+        } @else {
+          Sign In
+        }
+      </ion-button>
+
+    </form>
+
+    <!-- Divider -->
+    <div class="divider"><span>or</span></div>
+
+    <!-- Google -->
+    <ion-button expand="block" fill="outline" class="google-btn" (click)="googleSignIn()" [disabled]="loading">
+      <ion-icon name="logo-google" slot="start" />
+      Continue with Google
+    </ion-button>
+
+    <!-- Footer -->
+    <p class="auth-footer">
+      Don't have an account?
+      <a routerLink="/register" class="auth-link">Sign up</a>
+    </p>
+
+  </div>
+</ion-content>

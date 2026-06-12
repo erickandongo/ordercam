@@ -1,0 +1,95 @@
+<ion-content [fullscreen]="true">
+
+  @if (loading) {
+    <div class="center-state"><ion-spinner name="crescent" color="primary" /></div>
+  }
+
+  @if (!loading && error) {
+    <div class="center-state">
+      <ion-text color="medium"><p>Could not load order.</p></ion-text>
+      <ion-button fill="clear" (click)="goBack()">Go back</ion-button>
+    </div>
+  }
+
+  @if (!loading && !error && order) {
+    <div class="page-container">
+
+      <!-- Header -->
+      <div class="page-header">
+        <button class="back-btn" (click)="goBack()">
+          <ion-icon name="arrow-back-outline" />
+        </button>
+        <h1 class="page-title">Order Detail</h1>
+      </div>
+
+      <!-- Status -->
+      <div class="status-banner" [class]="order.status">
+        {{ STATUS_LABELS[order.status] }}
+      </div>
+
+      <!-- Customer info -->
+      <div class="info-card">
+        <h3 class="card-title">Customer</h3>
+        <div class="info-row">
+          <span class="info-key">Name</span>
+          <span class="info-val">{{ customerName() }}</span>
+        </div>
+        @if (customerPhone()) {
+          <div class="info-row">
+            <span class="info-key">Phone</span>
+            <span class="info-val">{{ customerPhone() }}</span>
+          </div>
+        }
+        <div class="info-row">
+          <span class="info-key">Delivery to</span>
+          <span class="info-val">{{ order.deliveryAddress }}</span>
+        </div>
+        @if (order.note) {
+          <div class="info-row">
+            <span class="info-key">Note</span>
+            <span class="info-val note">{{ order.note }}</span>
+          </div>
+        }
+      </div>
+
+      <!-- Items -->
+      <div class="info-card">
+        <h3 class="card-title">Items</h3>
+        @for (item of order.items; track item.meal) {
+          <div class="info-row">
+            <span class="info-key">{{ item.name }} ×{{ item.quantity }}</span>
+            <span class="info-val">{{ (item.unitPrice * item.quantity).toLocaleString() }} XAF</span>
+          </div>
+        }
+        <div class="divider"></div>
+        <div class="info-row total">
+          <span class="info-key">Total</span>
+          <span class="info-val total-val">{{ order.totalAmount.toLocaleString() }} XAF</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      @if (nextAction || canReject) {
+        <div class="action-section">
+          @if (nextAction) {
+            <ion-button expand="block" class="advance-btn" [disabled]="updating" (click)="advance()">
+              @if (updating) { <ion-spinner name="crescent" /> }
+              @else {
+                <ion-icon name="checkmark-outline" slot="start" />
+                {{ nextAction.label }}
+              }
+            </ion-button>
+          }
+          @if (canReject) {
+            <ion-button expand="block" fill="outline" class="reject-btn" [disabled]="updating" (click)="reject()">
+              <ion-icon name="close-outline" slot="start" />
+              Reject Order
+            </ion-button>
+          }
+        </div>
+      }
+
+    </div>
+  }
+
+</ion-content>

@@ -1,0 +1,82 @@
+<ion-content [fullscreen]="true">
+  <div class="page-container">
+
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()">
+        <ion-icon name="arrow-back-outline" />
+      </button>
+      <h1 class="page-title">{{ isEdit ? 'Edit Meal' : 'Add Meal' }}</h1>
+    </div>
+
+    @if (loadingData) {
+      <div class="center-state"><ion-spinner name="crescent" color="primary" /></div>
+    }
+
+    @if (!loadingData) {
+      <form [formGroup]="form" (ngSubmit)="save()" class="form">
+
+        <div class="field-group">
+          <label class="field-label">Meal name *</label>
+          <ion-item lines="none" class="field-item">
+            <ion-input formControlName="name" placeholder="e.g. Ndolé au poisson" />
+          </ion-item>
+          @if (form.controls.name.touched && form.controls.name.invalid) {
+            <ion-text color="danger"><small>Meal name is required</small></ion-text>
+          }
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Category *</label>
+          <ion-item lines="none" class="field-item">
+            <ion-select formControlName="category" placeholder="Select a category" interface="action-sheet">
+              @for (cat of categories; track cat) {
+                <ion-select-option [value]="cat">{{ cat }}</ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
+          @if (form.controls.category.touched && form.controls.category.invalid) {
+            <ion-text color="danger"><small>Please select a category</small></ion-text>
+          }
+        </div>
+
+        <div class="row-two">
+          <div class="field-group">
+            <label class="field-label">Price *</label>
+            <ion-item lines="none" class="field-item">
+              <ion-input formControlName="price" type="number" placeholder="0" />
+            </ion-item>
+            @if (form.controls.price.touched && form.controls.price.invalid) {
+              <ion-text color="danger"><small>Enter a valid price</small></ion-text>
+            }
+          </div>
+          <div class="field-group">
+            <label class="field-label">Currency</label>
+            <ion-item lines="none" class="field-item">
+              <ion-select formControlName="currency" interface="action-sheet">
+                <ion-select-option value="XAF">XAF</ion-select-option>
+                <ion-select-option value="USD">USD</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Description <span class="optional">(optional)</span></label>
+          <ion-item lines="none" class="field-item">
+            <ion-input formControlName="description" placeholder="Short description of this meal" />
+          </ion-item>
+        </div>
+
+        <ion-button expand="block" type="submit" class="submit-btn" [disabled]="loading || form.invalid">
+          @if (loading) {
+            <ion-spinner name="crescent" />
+          } @else {
+            {{ isEdit ? 'Save Changes' : 'Add Meal' }}
+          }
+        </ion-button>
+
+      </form>
+    }
+
+  </div>
+</ion-content>

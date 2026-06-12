@@ -1,0 +1,81 @@
+<ion-content [fullscreen]="true">
+
+  <!-- Loading -->
+  @if (loading) {
+    <div class="center-state">
+      <ion-spinner name="crescent" color="primary" />
+    </div>
+  }
+
+  <!-- Error -->
+  @if (!loading && error) {
+    <div class="center-state">
+      <ion-text color="medium"><p>Could not load restaurant.</p></ion-text>
+      <ion-button fill="clear" (click)="goBack()">Go back</ion-button>
+    </div>
+  }
+
+  <!-- Content -->
+  @if (!loading && !error && business) {
+    <!-- Banner -->
+    <div class="biz-banner" [style.background]="bannerColor()">
+      <button class="back-btn" (click)="goBack()">
+        <ion-icon name="arrow-back-outline" />
+      </button>
+      <span class="biz-initials">{{ initials(business.name) }}</span>
+      <span class="biz-status" [class.open]="business.isOpen" [class.closed]="!business.isOpen">
+        {{ business.isOpen ? 'Open' : 'Closed' }}
+      </span>
+    </div>
+
+    <!-- Info -->
+    <div class="biz-info">
+      <h1 class="biz-name">{{ business.name }}</h1>
+      <div class="biz-rating" (click)="goToReviews()" style="cursor:pointer">
+        <span class="stars">{{ stars(business.averageRating) }}</span>
+        <span class="rating-val">{{ business.averageRating.toFixed(1) }}</span>
+        <span class="review-count">({{ business.totalReviews }} reviews)</span>
+        <ion-icon name="chevron-forward-outline" style="font-size:13px;color:#aaa;margin-left:4px" />
+      </div>
+      <div class="biz-meta-row">
+        <span class="meta-item">
+          <ion-icon name="location-outline" />
+          {{ business.address ? business.address + ', ' : '' }}{{ business.city }}
+        </span>
+      </div>
+      @if (business.description) {
+        <p class="biz-desc">{{ business.description }}</p>
+      }
+    </div>
+
+    <!-- Menu -->
+    <div class="menu-section">
+      <h2 class="menu-title">Menu</h2>
+
+      @if (meals.length === 0) {
+        <div class="empty-menu">
+          <ion-text color="medium"><p>No meals available at the moment.</p></ion-text>
+        </div>
+      }
+
+      @for (group of groupedMeals(); track group.category) {
+        <p class="category-label">{{ group.category }}</p>
+        @for (meal of group.meals; track meal._id) {
+          <div class="meal-card" (click)="goToMeal(meal._id)">
+            <div class="meal-info">
+              <h3 class="meal-name">{{ meal.name }}</h3>
+              @if (meal.description) {
+                <p class="meal-desc">{{ meal.description }}</p>
+              }
+              <span class="meal-price">{{ meal.price.toLocaleString() }} {{ meal.currency }}</span>
+            </div>
+            <div class="meal-thumb" [style.background]="bannerColor()">
+              <span>{{ meal.name[0] }}</span>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  }
+
+</ion-content>

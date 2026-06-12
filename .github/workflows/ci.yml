@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend lint & health check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start server and check /health
+        run: |
+          MONGODB_URI=skip \
+          FIREBASE_PROJECT_ID=skip \
+          FIREBASE_PRIVATE_KEY=skip \
+          FIREBASE_CLIENT_EMAIL=skip \
+          node src/server.js &
+          sleep 3
+          curl --fail http://localhost:3000/health
+
+  frontend:
+    name: Frontend build check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build production bundle
+        run: npm run build -- --configuration=production

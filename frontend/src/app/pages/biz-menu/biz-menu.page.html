@@ -1,0 +1,62 @@
+<ion-content [fullscreen]="true">
+  <div class="page-container">
+
+    <!-- Header -->
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()">
+        <ion-icon name="arrow-back-outline" />
+      </button>
+      <h1 class="page-title">Menu Management</h1>
+      <button class="add-btn" (click)="addMeal()">
+        <ion-icon name="add-outline" />
+      </button>
+    </div>
+
+    @if (loading) {
+      <div class="center-state"><ion-spinner name="crescent" color="primary" /></div>
+    }
+
+    @if (!loading && error) {
+      <div class="center-state">
+        <ion-text color="medium"><p>Could not load meals.</p></ion-text>
+        <ion-button fill="clear" (click)="load()">Retry</ion-button>
+      </div>
+    }
+
+    @if (!loading && !error && meals.length === 0) {
+      <div class="center-state">
+        <ion-text color="medium"><p>No meals yet. Tap + to add your first meal.</p></ion-text>
+      </div>
+    }
+
+    @if (!loading && !error && meals.length > 0) {
+      <div class="meal-list">
+        @for (meal of meals; track meal._id) {
+          <div class="meal-card">
+            <div class="meal-thumb">{{ meal.name[0] }}</div>
+            <div class="meal-info">
+              <h3 class="meal-name">{{ meal.name }}</h3>
+              <p class="meal-cat">{{ meal.category }}</p>
+              <p class="meal-price">{{ meal.price.toLocaleString() }} {{ meal.currency }}</p>
+            </div>
+            <div class="meal-actions">
+              <span class="avail-badge" [class.available]="meal.isAvailable" [class.unavailable]="!meal.isAvailable"
+                    (click)="toggleAvailable(meal)">
+                {{ meal.isAvailable ? 'Available' : 'Unavailable' }}
+              </span>
+              <div class="action-row">
+                <button class="icon-btn edit" (click)="editMeal(meal._id)">
+                  <ion-icon name="create-outline" />
+                </button>
+                <button class="icon-btn delete" (click)="confirmDelete(meal)">
+                  <ion-icon name="trash-outline" />
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+</ion-content>

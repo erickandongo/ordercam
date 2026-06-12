@@ -1,0 +1,110 @@
+ion-content { --background: #F8F5F2; }
+
+.page-container { padding: 56px 20px 40px; }
+
+.center-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  text-align: center;
+  gap: 12px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.back-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1.5px solid #E8E4DF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #2D2D2D;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2D2D2D;
+  margin: 0;
+}
+
+.payments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+
+.payment-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.status-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+
+  &.paid       { background: rgba(76,175,80,0.12); color: #2E7D32; }
+  &.processing { background: rgba(245,166,35,0.15); color: #B8860B; }
+}
+
+.method-tag {
+  font-size: 12px;
+  color: #888;
+}
+
+.customer-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #2D2D2D;
+  margin: 0 0 2px;
+}
+
+.payment-phone {
+  font-size: 13px;
+  color: #888;
+  margin: 0 0 10px;
+}
+
+.payment-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.payment-amount {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FF6B35;
+}
+
+.confirm-btn {
+  --background: #4CAF50;
+  --color: #fff;
+  --border-radius: 10px;
+  font-weight: 700;
+  height: 36px;
+}

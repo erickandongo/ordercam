@@ -1,0 +1,56 @@
+<ion-content [fullscreen]="true">
+  <div class="page-container">
+
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()"><ion-icon name="arrow-back-outline" /></button>
+      <h1 class="page-title">Statistics</h1>
+      <button class="refresh-btn" (click)="load()"><ion-icon name="refresh-outline" /></button>
+    </div>
+
+    @if (loading) {
+      <div class="center"><ion-spinner name="crescent" color="primary" /></div>
+    }
+
+    @if (!loading && error) {
+      <div class="center">
+        <ion-text color="medium"><p>Could not load statistics.</p></ion-text>
+        <ion-button fill="clear" (click)="load()">Retry</ion-button>
+      </div>
+    }
+
+    @if (!loading && !error && stats) {
+      <!-- Revenue card -->
+      <div class="revenue-card">
+        <p class="revenue-label">Total Revenue</p>
+        <p class="revenue-amount">{{ (stats.revenue ?? 0).toLocaleString() }} XAF</p>
+        <p class="revenue-sub">from {{ stats.ordersByStatus?.delivered ?? 0 }} delivered orders</p>
+      </div>
+
+      <!-- Order status grid -->
+      <h2 class="section-title">Orders by status</h2>
+      <div class="status-grid">
+        @for (item of statusItems; track item.key) {
+          <div class="stat-cell">
+            <span class="stat-num" [style.color]="item.color">{{ stats.ordersByStatus?.[item.key] ?? 0 }}</span>
+            <span class="stat-label">{{ item.label }}</span>
+          </div>
+        }
+      </div>
+
+      <!-- Top meals -->
+      @if (stats.topMeals && stats.topMeals.length > 0) {
+        <h2 class="section-title">Top Meals</h2>
+        <div class="meals-list">
+          @for (m of stats.topMeals; track m._id; let i = $index) {
+            <div class="meal-row">
+              <span class="meal-rank">#{{ i + 1 }}</span>
+              <span class="meal-name">{{ m.name }}</span>
+              <span class="meal-count">{{ m.count }} orders</span>
+            </div>
+          }
+        </div>
+      }
+    }
+
+  </div>
+</ion-content>

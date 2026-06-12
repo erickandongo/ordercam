@@ -1,0 +1,94 @@
+<ion-content [fullscreen]="true">
+  <div class="page-container">
+
+    <!-- Header -->
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()">
+        <ion-icon name="arrow-back-outline" />
+      </button>
+      <h1 class="page-title">My Cart</h1>
+    </div>
+
+    <!-- Empty cart -->
+    @if (items.length === 0) {
+      <div class="empty-state">
+        <ion-icon name="cart-outline" class="empty-icon" />
+        <p class="empty-text">Your cart is empty</p>
+        <ion-button fill="outline" class="browse-btn" (click)="goBack()">Browse restaurants</ion-button>
+      </div>
+    }
+
+    <!-- Cart content -->
+    @if (items.length > 0) {
+      <p class="biz-label">{{ businessName }}</p>
+
+      <!-- Items -->
+      <div class="items-list">
+        @for (item of items; track item.meal._id) {
+          <div class="cart-item">
+            <div class="item-info">
+              <h3 class="item-name">{{ item.meal.name }}</h3>
+              <p class="item-price">{{ item.meal.price.toLocaleString() }} {{ item.meal.currency }}</p>
+            </div>
+            <div class="item-controls">
+              <button class="qty-btn" (click)="updateQty(item.meal._id, -1)">
+                <ion-icon name="remove-outline" />
+              </button>
+              <span class="qty-val">{{ item.quantity }}</span>
+              <button class="qty-btn" (click)="updateQty(item.meal._id, 1)">
+                <ion-icon name="add-outline" />
+              </button>
+              <button class="remove-btn" (click)="remove(item.meal._id)">
+                <ion-icon name="trash-outline" />
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Total -->
+      <div class="total-row">
+        <span class="total-label">Total</span>
+        <span class="total-val">{{ total.toLocaleString() }} XAF</span>
+      </div>
+
+      <!-- Delivery form -->
+      <form [formGroup]="form" (ngSubmit)="placeOrder()" class="delivery-form">
+        <div class="field-group">
+          <label class="field-label">Delivery address *</label>
+          <ion-item lines="none" class="field-item">
+            <ion-input
+              formControlName="deliveryAddress"
+              placeholder="Enter your delivery address"
+              type="text"
+            />
+          </ion-item>
+          @if (form.controls.deliveryAddress.touched && form.controls.deliveryAddress.invalid) {
+            <ion-text color="danger"><small>Delivery address is required</small></ion-text>
+          }
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Note for restaurant <span class="optional">(optional)</span></label>
+          <ion-item lines="none" class="field-item textarea-item">
+            <ion-textarea
+              formControlName="note"
+              placeholder="Any special requests?"
+              [rows]="3"
+              autoGrow="false"
+            />
+          </ion-item>
+        </div>
+
+        <ion-button expand="block" type="submit" class="order-btn" [disabled]="loading || form.invalid">
+          @if (loading) {
+            <ion-spinner name="crescent" />
+          } @else {
+            Place Order · {{ total.toLocaleString() }} XAF
+          }
+        </ion-button>
+      </form>
+    }
+
+  </div>
+</ion-content>

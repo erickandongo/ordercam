@@ -1,0 +1,110 @@
+<ion-content [fullscreen]="true">
+
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+
+  <div class="home-container">
+
+    <!-- Header -->
+    <div class="home-header">
+      <div>
+        <p class="greeting-sub">{{ lang.t('home.greeting') }}, {{ greeting }}</p>
+        <h1 class="greeting-title">{{ lang.t('home.title') }}</h1>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" (click)="lang.toggle()" title="Switch language">
+          <ion-icon name="language-outline" />
+        </button>
+        <button class="icon-btn" (click)="goToProfile()">
+          <ion-icon name="person-circle-outline" />
+        </button>
+        <button class="cart-fab" (click)="goToCart()">
+          <ion-icon name="cart-outline" />
+          @if (cart.itemCount > 0) {
+            <ion-badge class="cart-badge">{{ cart.itemCount }}</ion-badge>
+          }
+        </button>
+        <button class="icon-btn" (click)="logout()">
+          <ion-icon name="log-out-outline" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <ion-searchbar
+      [placeholder]="lang.t('home.search')"
+      [debounce]="400"
+      (ionInput)="onSearch($event)"
+      class="search-bar"
+    />
+
+    <!-- Categories -->
+    <div class="categories-scroll">
+      @for (cat of categories; track cat) {
+        <ion-chip
+          [class.active]="selectedCategory === cat"
+          (click)="selectCategory(cat)"
+        >
+          <ion-label>{{ cat }}</ion-label>
+        </ion-chip>
+      }
+    </div>
+
+    <!-- Loading -->
+    @if (loading) {
+      <div class="center-state">
+        <ion-spinner name="crescent" color="primary" />
+      </div>
+    }
+
+    <!-- Error -->
+    @if (!loading && error) {
+      <div class="center-state">
+        <ion-text color="medium">
+          <p>{{ lang.t('home.error') }}</p>
+          <p class="retry-link" (click)="load()">{{ lang.t('home.retry') }}</p>
+        </ion-text>
+      </div>
+    }
+
+    <!-- Empty -->
+    @if (!loading && !error && businesses.length === 0) {
+      <div class="center-state">
+        <ion-text color="medium">
+          <p>{{ lang.t('home.noResults') }}</p>
+        </ion-text>
+      </div>
+    }
+
+    <!-- Business list -->
+    @if (!loading && !error && businesses.length > 0) {
+      <p class="section-title">{{ selectedCategory === 'All' ? lang.t('home.allRestaurants') : selectedCategory }}</p>
+      <div class="business-list">
+        @for (biz of businesses; track biz._id) {
+          <div class="business-card" (click)="goToBusiness(biz._id)">
+            <!-- Banner -->
+            <div class="card-banner" [style.background]="categoryColor(biz.category)">
+              <span class="card-initials">{{ initials(biz.name) }}</span>
+              <span class="card-status" [class.open]="biz.isOpen" [class.closed]="!biz.isOpen">
+                {{ biz.isOpen ? lang.t('home.open') : lang.t('home.closed') }}
+              </span>
+            </div>
+            <!-- Info -->
+            <div class="card-info">
+              <h3 class="card-name">{{ biz.name }}</h3>
+              <p class="card-meta">{{ biz.category }} · {{ biz.city }}</p>
+              <div class="card-rating">
+                <span class="stars">{{ stars(biz.averageRating) }}</span>
+                <span class="rating-value">{{ biz.averageRating.toFixed(1) }}</span>
+                <span class="review-count">({{ biz.totalReviews }})</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,65 @@
+<ion-content [fullscreen]="true">
+
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+
+  <div class="page-container">
+
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()">
+        <ion-icon name="arrow-back-outline" />
+      </button>
+      <h1 class="page-title">Payments</h1>
+    </div>
+
+    @if (loading) {
+      <div class="center-state"><ion-spinner name="crescent" color="primary" /></div>
+    }
+
+    @if (!loading && error) {
+      <div class="center-state">
+        <ion-text color="medium"><p>Could not load payments.</p></ion-text>
+        <ion-button fill="clear" (click)="load()">Retry</ion-button>
+      </div>
+    }
+
+    @if (!loading && !error && payments.length === 0) {
+      <div class="center-state">
+        <ion-text color="medium"><p>No payments yet.</p></ion-text>
+      </div>
+    }
+
+    @if (!loading && !error && payments.length > 0) {
+      <div class="payments-list">
+        @for (p of payments; track p._id) {
+          <div class="payment-card">
+            <div class="payment-top">
+              <span class="status-pill" [class.paid]="p.status === 'paid'" [class.processing]="p.status === 'processing'">
+                {{ p.status === 'paid' ? 'Paid' : 'Pending' }}
+              </span>
+              <span class="method-tag">{{ methodLabel(p.method) }}</span>
+            </div>
+            <p class="customer-name">{{ customerName(p) }}</p>
+            <p class="payment-phone">{{ p.phone }}</p>
+            <div class="payment-bottom">
+              <span class="payment-amount">{{ p.amount.toLocaleString() }} XAF</span>
+              @if (p.status === 'processing') {
+                <ion-button size="small" class="confirm-btn" (click)="confirm(p)" [disabled]="confirming === p._id">
+                  @if (confirming === p._id) {
+                    <ion-spinner name="crescent" />
+                  } @else {
+                    <ion-icon name="checkmark-outline" slot="start" />
+                    Confirm
+                  }
+                </ion-button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+
+</ion-content>

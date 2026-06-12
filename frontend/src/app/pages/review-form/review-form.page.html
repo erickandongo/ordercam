@@ -1,0 +1,50 @@
+<ion-content [fullscreen]="true">
+  <div class="page-container">
+
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()"><ion-icon name="arrow-back-outline" /></button>
+      <h1 class="page-title">Leave a Review</h1>
+    </div>
+
+    <div class="hero-text">
+      <p class="hero-sub">How was your experience?</p>
+    </div>
+
+    <!-- Star selector -->
+    <div class="star-row">
+      @for (s of stars; track s) {
+        <button class="star-btn" (click)="setRating(s)">
+          <ion-icon [name]="s <= selectedRating ? 'star' : 'star-outline'" [class.filled]="s <= selectedRating" />
+        </button>
+      }
+    </div>
+    <p class="star-hint">
+      @if (selectedRating === 0) { Tap a star to rate }
+      @if (selectedRating === 1) { Poor }
+      @if (selectedRating === 2) { Fair }
+      @if (selectedRating === 3) { Good }
+      @if (selectedRating === 4) { Very good }
+      @if (selectedRating === 5) { Excellent! }
+    </p>
+
+    <!-- Comment -->
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field-group">
+        <label class="field-label">Comment (optional)</label>
+        <ion-item lines="none" class="field-item">
+          <ion-textarea
+            formControlName="comment"
+            placeholder="Tell us more about your order..."
+            [rows]="4"
+            [autoGrow]="false"
+          />
+        </ion-item>
+      </div>
+
+      <ion-button expand="block" type="submit" class="submit-btn" [disabled]="!selectedRating || saving">
+        @if (saving) { <ion-spinner name="crescent" /> } @else { Submit Review }
+      </ion-button>
+    </form>
+
+  </div>
+</ion-content>

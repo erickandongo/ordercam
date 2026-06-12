@@ -1,0 +1,93 @@
+<ion-content [fullscreen]="true">
+
+  @if (loading) {
+    <div class="center-state"><ion-spinner name="crescent" color="primary" /></div>
+  }
+
+  <!-- Payment confirmed -->
+  @if (!loading && payment?.status === 'paid') {
+    <div class="result-screen">
+      <ion-icon name="checkmark-circle-outline" class="result-icon success" />
+      <h1 class="result-title">Payment Confirmed</h1>
+      <p class="result-sub">Your payment of {{ payment!.amount.toLocaleString() }} XAF has been confirmed by the restaurant.</p>
+      <ion-button expand="block" class="home-btn" (click)="goHome()">Back to Home</ion-button>
+    </div>
+  }
+
+  <!-- Payment processing -->
+  @if (!loading && payment?.status === 'processing') {
+    <div class="result-screen">
+      <ion-icon name="time-outline" class="result-icon pending" />
+      <h1 class="result-title">Payment Pending</h1>
+      <p class="result-sub">
+        Your payment of {{ payment!.amount.toLocaleString() }} XAF via
+        {{ payment!.method === 'mtn_momo' ? 'MTN MoMo' : 'Orange Money' }} is being processed.
+      </p>
+      <p class="result-phone">Phone: {{ payment!.phone }}</p>
+      <p class="result-note">The restaurant will confirm your payment once received.</p>
+      <ion-button expand="block" class="home-btn" (click)="goHome()">Back to Home</ion-button>
+    </div>
+  }
+
+  <!-- Payment form -->
+  @if (!loading && !payment) {
+    <div class="page-container">
+
+      <div class="page-header">
+        <button class="back-btn" (click)="goBack()">
+          <ion-icon name="arrow-back-outline" />
+        </button>
+        <h1 class="page-title">Payment</h1>
+      </div>
+
+      @if (order) {
+        <div class="summary-card">
+          <p class="summary-biz">{{ businessName }}</p>
+          @for (item of order.items; track item.meal) {
+            <div class="summary-row">
+              <span>{{ item.name }} ×{{ item.quantity }}</span>
+              <span>{{ (item.unitPrice * item.quantity).toLocaleString() }} XAF</span>
+            </div>
+          }
+          <div class="summary-divider"></div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span>{{ order.totalAmount.toLocaleString() }} XAF</span>
+          </div>
+        </div>
+      }
+
+      <p class="section-label">Choose payment method</p>
+      <div class="method-selector">
+        <div class="method-card" [class.selected]="selectedMethod === 'mtn_momo'" (click)="selectedMethod = 'mtn_momo'">
+          <div class="method-logo mtn">MTN</div>
+          <span class="method-name">MTN MoMo</span>
+        </div>
+        <div class="method-card" [class.selected]="selectedMethod === 'orange_money'" (click)="selectedMethod = 'orange_money'">
+          <div class="method-logo orange">OM</div>
+          <span class="method-name">Orange Money</span>
+        </div>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="pay()">
+        <p class="section-label">Mobile money number</p>
+        <ion-item lines="none" class="phone-item">
+          <ion-input formControlName="phone" type="tel" placeholder="+237 6XX XXX XXX" />
+        </ion-item>
+        @if (form.controls.phone.touched && form.controls.phone.invalid) {
+          <ion-text color="danger"><small>Enter a valid phone number</small></ion-text>
+        }
+
+        <ion-button expand="block" type="submit" class="pay-btn" [disabled]="submitting || form.invalid">
+          @if (submitting) {
+            <ion-spinner name="crescent" />
+          } @else {
+            Pay {{ order?.totalAmount?.toLocaleString() }} XAF
+          }
+        </ion-button>
+      </form>
+
+    </div>
+  }
+
+</ion-content>

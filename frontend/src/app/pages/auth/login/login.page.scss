@@ -1,0 +1,136 @@
+ion-content {
+  --background: #F8F5F2;
+}
+
+.page-container {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 56px 24px 40px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.auth-header {
+  margin-bottom: 36px;
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: #FF6B35;
+  letter-spacing: -0.5px;
+  display: block;
+  margin-bottom: 24px;
+}
+
+.auth-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #2D2D2D;
+  margin: 0 0 6px;
+}
+
+.auth-subtitle {
+  font-size: 15px;
+  color: #999;
+  margin: 0;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  letter-spacing: 0.2px;
+}
+
+.field-item {
+  --background: #ffffff;
+  --border-radius: 12px;
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-start: 16px;
+  --inner-padding-end: 4px;
+  --min-height: 52px;
+  border-radius: 12px;
+  border: 1.5px solid #E8E4DF;
+
+  ion-input {
+    --color: #2D2D2D;
+    --placeholder-color: #C0B8B0;
+    font-size: 15px;
+  }
+}
+
+.eye-btn {
+  --color: #aaa;
+  --padding-start: 8px;
+  --padding-end: 8px;
+}
+
+.primary-btn {
+  --background: #FF6B35;
+  --background-activated: #E55A24;
+  --border-radius: 14px;
+  --color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  height: 54px;
+  margin-top: 4px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  font-size: 13px;
+  color: #C0B8B0;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #E8E4DF;
+  }
+}
+
+.google-btn {
+  --border-radius: 14px;
+  --color: #2D2D2D;
+  --border-color: #E8E4DF;
+  font-weight: 600;
+  font-size: 15px;
+  height: 54px;
+
+  ion-icon {
+    color: #DB4437;
+  }
+}
+
+.auth-footer {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.auth-link {
+  color: #FF6B35;
+  font-weight: 700;
+  text-decoration: none;
+}

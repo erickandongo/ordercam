@@ -1,0 +1,52 @@
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+
+  <div class="page-container">
+
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()"><ion-icon name="arrow-back-outline" /></button>
+      <h1 class="page-title">Manage Users</h1>
+    </div>
+
+    <ion-searchbar
+      [(ngModel)]="search"
+      placeholder="Search users..."
+      (ionInput)="load()"
+      class="search-bar"
+    />
+
+    @if (loading) {
+      <div class="center"><ion-spinner name="crescent" color="primary" /></div>
+    }
+
+    @if (!loading && users.length === 0) {
+      <p class="empty-text">No users found.</p>
+    }
+
+    @if (!loading) {
+      <div class="users-list">
+        @for (u of users; track u._id) {
+          <div class="user-card" [class.blocked]="u.isBlocked">
+            <div class="user-avatar">{{ u.firstName[0] }}{{ u.lastName[0] }}</div>
+            <div class="user-info">
+              <p class="user-name">{{ u.firstName }} {{ u.lastName }}</p>
+              <p class="user-email">{{ u.email }}</p>
+              <span class="role-badge" [style.background]="roleColor(u.role)">{{ u.role }}</span>
+            </div>
+            <div class="user-actions">
+              <button class="action-btn" [class.blocked]="u.isBlocked" (click)="toggleBlock(u)">
+                <ion-icon [name]="u.isBlocked ? 'checkmark-outline' : 'ban-outline'" />
+              </button>
+              <button class="action-btn danger" (click)="deleteUser(u)">
+                <ion-icon name="trash-outline" />
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+</ion-content>

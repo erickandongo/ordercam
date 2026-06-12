@@ -1,0 +1,34 @@
+<ion-content [fullscreen]="true">
+  <div class="onboarding-container">
+
+    <button class="skip-btn" (click)="skip()">Skip</button>
+
+    <!-- Slides -->
+    <div class="slides-wrapper">
+      <div class="slides-track" [style.transform]="'translateX(' + (-index * 100) + '%)'">
+        @for (slide of slides; track slide.title) {
+          <div class="slide">
+            <div class="slide-illustration">
+              <span class="slide-emoji">{{ slide.emoji }}</span>
+            </div>
+            <h2 class="slide-title">{{ slide.title }}</h2>
+            <p class="slide-desc">{{ slide.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="dots">
+      @for (slide of slides; track slide.title; let i = $index) {
+        <span class="dot" [class.active]="i === index"></span>
+      }
+    </div>
+
+    <!-- Next / Get Started -->
+    <ion-button expand="block" class="next-btn" (click)="next()">
+      {{ isLast ? 'Get Started' : 'Next' }}
+    </ion-button>
+
+  </div>
+</ion-content>
